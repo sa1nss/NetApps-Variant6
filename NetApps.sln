@@ -1,0 +1,56 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lab1", "Lab1", "{ED13059D-E407-5174-3886-4FD5BEA505AB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lab2", "Lab2", "{5C42C7CA-ADAE-0159-8BF5-5EB6C7A325EF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lab3", "Lab3", "{87B7E9C9-4035-1DCE-E58D-63E422A029CF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lab4", "Lab4", "{A27D918D-BA35-9B07-9085-4B619D49ED1B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTTelemetryLab", "Lab1\IoTTelemetryLab\IoTTelemetryLab.csproj", "{9F633CED-C9B2-FEC1-4C2B-FC90CAD1F438}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTTelemetryLab", "Lab2\IoTTelemetryLab\IoTTelemetryLab.csproj", "{7296EB64-97EE-BC63-83CD-5878F259D64A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTTelemetryLab", "Lab3\IoTTelemetryLab\IoTTelemetryLab.csproj", "{141549C9-5AAD-D7BF-8057-489E9A15932D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IoTTelemetryLab", "Lab4\IoTTelemetryLab\IoTTelemetryLab.csproj", "{56F8D6E3-2564-19F6-3FAB-EE4461D7AA2A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9F633CED-C9B2-FEC1-4C2B-FC90CAD1F438}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F633CED-C9B2-FEC1-4C2B-FC90CAD1F438}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F633CED-C9B2-FEC1-4C2B-FC90CAD1F438}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F633CED-C9B2-FEC1-4C2B-FC90CAD1F438}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7296EB64-97EE-BC63-83CD-5878F259D64A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7296EB64-97EE-BC63-83CD-5878F259D64A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7296EB64-97EE-BC63-83CD-5878F259D64A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7296EB64-97EE-BC63-83CD-5878F259D64A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{141549C9-5AAD-D7BF-8057-489E9A15932D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{141549C9-5AAD-D7BF-8057-489E9A15932D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{141549C9-5AAD-D7BF-8057-489E9A15932D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{141549C9-5AAD-D7BF-8057-489E9A15932D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{56F8D6E3-2564-19F6-3FAB-EE4461D7AA2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56F8D6E3-2564-19F6-3FAB-EE4461D7AA2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56F8D6E3-2564-19F6-3FAB-EE4461D7AA2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56F8D6E3-2564-19F6-3FAB-EE4461D7AA2A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9F633CED-C9B2-FEC1-4C2B-FC90CAD1F438} = {ED13059D-E407-5174-3886-4FD5BEA505AB}
+		{7296EB64-97EE-BC63-83CD-5878F259D64A} = {5C42C7CA-ADAE-0159-8BF5-5EB6C7A325EF}
+		{141549C9-5AAD-D7BF-8057-489E9A15932D} = {87B7E9C9-4035-1DCE-E58D-63E422A029CF}
+		{56F8D6E3-2564-19F6-3FAB-EE4461D7AA2A} = {A27D918D-BA35-9B07-9085-4B619D49ED1B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DBB43E93-3B54-42A4-A1AE-EF728C0E885A}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,183 @@
+@host = http://localhost:5080
+
+### Login admin
+# @name loginAdmin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"userName":"admin","password":"Admin#12345"}
+
+### Login user
+# @name loginUser
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"userName":"user","password":"User#12345"}
+
+### Login operator
+# @name loginOperator
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"userName":"operator","password":"Operator#12345"}
+
+### 401 without token
+GET {{host}}/api/devices
+
+### 401 incorrect password
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"userName":"admin","password":"wrong"}
+
+### 201 Register (choose new name for repeat)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{"userName":"student6","password":"Student#12345","confirmPassword":"Student#12345"}
+
+### 200 list devices
+GET {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 200 device 1
+GET {{host}}/api/devices/1
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 404 missing
+GET {{host}}/api/devices/9999
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 404 constraint
+GET {{host}}/api/devices/abc
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 201 create
+# @name createDevice
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"name":"test-lab"}
+
+### 409 duplicate
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"name":"test-lab"}
+
+### 400 blank
+POST {{host}}/api/devices
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"name":""}
+
+### 204 rename
+PUT {{host}}/api/devices/{{createDevice.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"name":"test-lab-renamed"}
+
+### 200 readings
+GET {{host}}/api/devices/1/readings?take=5
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 200 A low
+GET {{host}}/api/stats/pipes/low?below=5
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 200 A no low
+GET {{host}}/api/stats/pipes/low?below=0
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 200 B minimum
+GET {{host}}/api/devices/pipe-minimum?pipe=25
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 403 user cannot create device
+POST {{host}}/api/devices
+Authorization: Bearer {{loginUser.response.body.$.token}}
+Content-Type: application/json
+
+{"name":"denied"}
+
+### 401 anonymous reading
+POST {{host}}/api/devices/1/readings
+Content-Type: application/json
+
+{"value":25.5,"pipe":15}
+
+### 403 user no scope
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginUser.response.body.$.token}}
+Content-Type: application/json
+
+{"value":25.5,"pipe":15}
+
+### 403 operator on pipe 40
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginOperator.response.body.$.token}}
+Content-Type: application/json
+
+{"value":25.5,"pipe":40}
+
+### 201 operator on pipe 25
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginOperator.response.body.$.token}}
+Content-Type: application/json
+
+{"value":25.5,"pipe":25}
+
+### 201 admin on pipe 40
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"value":25.5,"pipe":40}
+
+### 400 invalid pipe
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"value":25.5,"pipe":99}
+
+### 400 missing value
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"pipe":15}
+
+### 400 exceeds limits
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"value":1000,"pipe":15}
+
+### 400 future timestamp
+POST {{host}}/api/devices/1/readings
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+Content-Type: application/json
+
+{"value":20,"pipe":15,"timestamp":"2099-01-01T00:00:00Z"}
+
+### 400 take
+GET {{host}}/api/devices/1/readings?take=0
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 500 intentional Development only
+GET {{host}}/api/diagnostics/error
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 204 delete
+DELETE {{host}}/api/devices/{{createDevice.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+### 404 repeated delete
+DELETE {{host}}/api/devices/{{createDevice.response.body.$.id}}
+Authorization: Bearer {{loginAdmin.response.body.$.token}}

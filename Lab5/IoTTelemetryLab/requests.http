@@ -1,0 +1,74 @@
+@host = http://localhost:5080
+
+### 200 list devices
+GET {{host}}/api/devices
+
+### 200 device 1
+GET {{host}}/api/devices/1
+
+### 404 missing
+GET {{host}}/api/devices/9999
+
+### 404 constraint
+GET {{host}}/api/devices/abc
+
+### 201 create
+# @name createDevice
+POST {{host}}/api/devices
+Content-Type: application/json
+
+{"name":"test-lab"}
+
+### 409 duplicate
+POST {{host}}/api/devices
+Content-Type: application/json
+
+{"name":"test-lab"}
+
+### 400 blank
+POST {{host}}/api/devices
+Content-Type: application/json
+
+{"name":""}
+
+### 204 rename
+PUT {{host}}/api/devices/{{createDevice.response.body.$.id}}
+Content-Type: application/json
+
+{"name":"test-lab-renamed"}
+
+### 200 readings
+GET {{host}}/api/devices/1/readings?take=5
+
+### 200 A low
+GET {{host}}/api/stats/pipes/low?below=5
+
+### 200 A no low
+GET {{host}}/api/stats/pipes/low?below=0
+
+### 200 B minimum
+GET {{host}}/api/devices/pipe-minimum?pipe=25
+
+### 200 B no samples
+GET {{host}}/api/devices/pipe-minimum?pipe=99
+
+### 201 reading (Pipe defaults to 0 in Lab5)
+POST {{host}}/api/devices/{{createDevice.response.body.$.id}}/readings
+Content-Type: application/json
+
+{"value":25.5}
+
+### 404 missing device
+POST {{host}}/api/devices/9999/readings
+Content-Type: application/json
+
+{"value":25.5}
+
+### 200 pong - compare PingFirst flag
+GET {{host}}/ping
+
+### 204 delete
+DELETE {{host}}/api/devices/{{createDevice.response.body.$.id}}
+
+### 404 repeated delete
+DELETE {{host}}/api/devices/{{createDevice.response.body.$.id}}

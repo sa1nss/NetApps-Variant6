@@ -1,0 +1,11 @@
+using IoTTelemetryLab.Models;
+namespace IoTTelemetryLab.Evaluation;
+public sealed class VibrationEvaluator : ISensorEvaluator
+{
+    public SafetyStatus Evaluate(double value) => value switch
+    {
+        > 5 => SafetyStatus.Critical,
+        > 2.5 => SafetyStatus.Warning,
+        _ => SafetyStatus.Normal
+    };
+}
